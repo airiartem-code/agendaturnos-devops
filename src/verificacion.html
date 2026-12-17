@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AgendaTurnos | Verificación del servicio</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="contenedor verificacion">
+    <section class="tarjeta">
+      <h1>Verificación del servicio</h1>
+      <p class="estado-ok" id="estado">ESTADO: OK</p>
+      <table class="estado">
+        <tbody>
+          <tr><th>Servicio</th><td>agendaturnos-web</td></tr>
+          <tr><th>Versión</th><td>1.0.0</td></tr>
+          <tr><th>Servidor</th><td>Nginx (nginx:alpine) en contenedor Docker</td></tr>
+          <tr><th>Puerto local</th><td>8080</td></tr>
+        </tbody>
+      </table>
+      <p class="nota">Si esta página responde con HTTP 200 y muestra «ESTADO: OK», Nginx está sirviendo el contenido publicado. La usan el healthcheck de Docker y el pipeline CI/CD.</p>
+      <p><a href="/">Volver al portal</a></p>
+    </section>
+  </main>
+</body>
+</html>

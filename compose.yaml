@@ -1,0 +1,28 @@
+# Despliegue local de AgendaTurnos con Docker Compose
+# Uso: docker compose up -d  ->  http://localhost:8080  y  http://localhost:8080/verificacion.html
+services:
+  web:
+    build: .
+    image: agendaturnos-web:${APP_VERSION:-1.0.0}   # la etiqueta identifica la versión desplegada
+    container_name: agendaturnos-web                # nombre fijo para docker logs / docker stats
+    ports:
+      - "${APP_PORT:-8080}:80"                      # puerto local 8080 -> puerto 80 de Nginx
+    environment:
+      TZ: ${TZ:-America/Santiago}
+    # Verificación automatizada del estado (aparece como "healthy" en docker compose ps)
+    healthcheck:
+      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1/verificacion.html"]
+      interval: 15s
+      timeout: 3s
+      retries: 3
+      start_period: 5s
+    # Límites de la simulación: dan contexto para leer docker stats (no son umbrales)
+    mem_limit: 128m
+    cpus: 0.50
+    # Logs en json-file con rotación para que no crezcan sin límite
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+    restart: unless-stopped

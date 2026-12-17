@@ -1,0 +1,17 @@
+# Variables de entorno locales (pueden contener datos sensibles)
+.env
+.env.*
+!.env.example
+
+# Sistema operativo y editores
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Evidencias generadas localmente o por el pipeline
+evidencias/
+*.log
+
+# Archivos comprimidos de entrega
+*.zip

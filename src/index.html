@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AgendaTurnos | Red de Centros de Atención Ambulatoria</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="encabezado">
+    <div class="contenedor encabezado-fila">
+      <div>
+        <h1>AgendaTurnos</h1>
+        <p>Portal de información y solicitud de horas médicas · Red de Centros de Atención Ambulatoria</p>
+      </div>
+      <a class="estado-chip" href="verificacion.html" id="estado-chip">
+        <span class="punto" aria-hidden="true"></span>
+        <span id="estado-texto">Comprobando servicio…</span>
+      </a>
+    </div>
+  </header>
+
+  <main class="contenedor">
+    <section class="tarjeta" aria-labelledby="titulo-especialidades">
+      <h2 id="titulo-especialidades">Especialidades disponibles</h2>
+      <ul class="especialidades">
+        <li><strong>Medicina general</strong><span>Lunes a sábado</span></li>
+        <li><strong>Pediatría</strong><span>Lunes a viernes</span></li>
+        <li><strong>Ginecología</strong><span>Martes y jueves</span></li>
+        <li><strong>Kinesiología</strong><span>Lunes a viernes</span></li>
+        <li><strong>Odontología</strong><span>Lunes, miércoles y viernes</span></li>
+        <li><strong>Salud mental</strong><span>Miércoles y viernes</span></li>
+      </ul>
+    </section>
+
+    <div class="grilla">
+      <section class="tarjeta" aria-labelledby="titulo-horarios">
+        <h2 id="titulo-horarios">Horarios disponibles (simulados)</h2>
+        <p class="nota">Datos de demostración. No representan disponibilidad real.</p>
+        <table class="horarios">
+          <thead>
+            <tr><th>Especialidad</th><th>Centro</th><th>Día</th><th>Bloques</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Medicina general</td><td>CESFAM Centro</td><td>Lunes</td><td>08:30 · 09:15 · 11:00</td></tr>
+            <tr><td>Pediatría</td><td>CESFAM Norte</td><td>Martes</td><td>09:00 · 10:30</td></tr>
+            <tr><td>Ginecología</td><td>CESFAM Centro</td><td>Jueves</td><td>14:00 · 15:30</td></tr>
+            <tr><td>Kinesiología</td><td>Centro Sur</td><td>Miércoles</td><td>08:00 · 12:00 · 16:00</td></tr>
+            <tr><td>Odontología</td><td>Centro Sur</td><td>Viernes</td><td>10:00 · 11:30</td></tr>
+            <tr><td>Salud mental</td><td>CESFAM Norte</td><td>Miércoles</td><td>15:00</td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section class="tarjeta" aria-labelledby="titulo-solicitud">
+        <h2 id="titulo-solicitud">Solicitar hora</h2>
+        <p class="aviso">Formulario de demostración: no envía ni guarda datos. No ingreses información personal real.</p>
+        <form id="form-solicitud" action="#" method="post" autocomplete="off">
+          <label for="paciente">Nombre</label>
+          <input type="text" id="paciente" name="paciente" placeholder="Paciente de prueba" required>
+
+          <label for="especialidad">Especialidad</label>
+          <select id="especialidad" name="especialidad" required>
+            <option value="">Selecciona una especialidad</option>
+            <option>Medicina general</option>
+            <option>Pediatría</option>
+            <option>Ginecología</option>
+            <option>Kinesiología</option>
+            <option>Odontología</option>
+            <option>Salud mental</option>
+          </select>
+
+          <label for="centro">Centro</label>
+          <select id="centro" name="centro" required>
+            <option value="">Selecciona un centro</option>
+            <option>CESFAM Centro</option>
+            <option>CESFAM Norte</option>
+            <option>Centro Sur</option>
+          </select>
+
+          <label for="fecha">Fecha preferida</label>
+          <input type="date" id="fecha" name="fecha" required>
+
+          <button type="submit">Solicitar hora</button>
+          <p id="mensaje" class="confirmacion" hidden>Solicitud simulada registrada en pantalla. No se envió ningún dato.</p>
+        </form>
+      </section>
+    </div>
+
+    <section class="tarjeta" aria-labelledby="titulo-estado">
+      <h2 id="titulo-estado">Estado general del servicio</h2>
+      <table class="estado">
+        <tbody>
+          <tr><th>Portal web</th><td id="estado-portal">Comprobando…</td></tr>
+          <tr><th>Ruta de verificación</th><td><a href="verificacion.html">/verificacion.html</a></td></tr>
+          <tr><th>Versión publicada</th><td>1.0.0</td></tr>
+          <tr><th>Entorno</th><td>Desarrollo (simulado con Docker Compose)</td></tr>
+        </tbody>
+      </table>
+    </section>
+  </main>
+
+  <footer class="pie">
+    <div class="contenedor">AgendaTurnos · Proyecto académico DevOps IACC 2026 · Servicio estático con Nginx y Docker</div>
+  </footer>
+  <script src="app.js"></script>
+</body>
+</html>
